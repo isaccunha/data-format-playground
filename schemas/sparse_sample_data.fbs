@@ -1,0 +1,25 @@
+namespace SparseData;
+
+table ZoneInfo {
+    zone_id:string;
+    temp:float = null;
+    humidity:int = null;
+    occupancy:bool = null;
+    smoke_detector:bool = null;
+    co2_ppm:int = null;
+    window_open:bool = null;
+    light_level:int = null;
+    water_leak:bool = null; 
+}
+
+table SparseDataEntry {
+    building_id:string;
+    timestamp:string;
+    zones:[ZoneInfo];
+}
+
+table SparseDataList {
+    entries:[SparseDataEntry];
+}
+
+root_type SparseDataList;

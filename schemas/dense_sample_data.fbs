@@ -1,0 +1,16 @@
+namespace DenseData;
+
+table DenseDataEntry{
+    ts:long;
+    machine_id:string;
+    temp_c:float;
+    pressure_psi:float;
+    rpm:int;
+    vibration_hz:float;
+}
+
+table DenseDataList{
+    entries:[DenseDataEntry];
+}
+
+root_type DenseDataList;

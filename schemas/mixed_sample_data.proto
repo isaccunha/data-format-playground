@@ -1,0 +1,40 @@
+syntax = "proto3";
+message MixedDataEntry{
+    string asset_id = 1;
+    string type = 2;
+    string firmware_version = 3;
+    bool is_active = 4;
+    BatteryInfo battery = 5;
+    LocationInfo location = 6;
+    repeated RecentErrorsInfo recent_errors = 7;
+    NetworkStatsInfo network_stats = 8;
+}
+
+message BatteryInfo{
+    float level_pct = 1;
+    int32 cycles = 2;
+    bool is_charging = 3; 
+}
+
+message LocationInfo{
+    double lat = 1;
+    double lon = 2;
+    float accuracy_m = 3;
+}
+
+message RecentErrorsInfo{
+    string code = 1;
+    string msg = 2;
+    int64 ts = 3;
+}
+
+message NetworkStatsInfo{
+    int32 signal_strength_dbm = 1;
+    float packet_loss_pct = 2;
+    int64 bytes_tx = 3;
+    int64 bytes_rx = 4;
+}
+
+message MixedDataList{
+    repeated MixedDataEntry entries = 1;
+}

@@ -1,0 +1,13 @@
+syntax = "proto3";
+message DenseDataEntry{
+    int64 ts = 1;
+    string machine_id = 2;
+    float temp_c = 3;
+    float pressure_psi = 4;
+    int32 rpm = 5;
+    float vibration_hz = 6;
+}
+
+message DenseDataList{
+    repeated DenseDataEntry entries = 1;
+}

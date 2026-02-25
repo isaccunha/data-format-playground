@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+message SparseDataEntry {
+    string building_id = 1;
+    string timestamp = 2;
+    repeated ZoneInfo zones = 3;
+}
+
+message ZoneInfo {
+    string zone_id = 1;
+    optional float temp = 2;
+    optional int32 humidity = 3;
+    optional bool occupancy = 4;
+    optional bool smoke_detector = 5;
+    optional int32 co2_ppm = 6;
+    optional bool window_open = 7;
+    optional int32 light_level = 8;
+    optional bool water_leak = 9; 
+}
+
+message SparseDataList {
+    repeated SparseDataEntry entries = 1;
+}

@@ -1,0 +1,43 @@
+namespace MixedData;
+
+table BatteryInfo {
+    level_pct:float;
+    cycles:int;
+    is_charging:bool;
+}
+
+table LocationInfo {
+    lat:double;
+    lon:double;
+    accuracy_m:float;
+}
+
+table RecentErrorsInfo {
+    code:string;
+    msg:string;
+    ts:long;
+}
+
+table NetworkStatsInfo {
+    signal_strength_dbm:int;
+    packet_loss_pct:float;
+    bytes_tx:long;
+    bytes_rx:long;
+}
+
+table MixedDataEntry {
+    asset_id:string;
+    type:string;
+    firmware_version:string;
+    is_active:bool;
+    battery:BatteryInfo;
+    location:LocationInfo;
+    recent_errors:[RecentErrorsInfo];
+    network_stats:NetworkStatsInfo;
+}
+
+table MixedDataList {
+    entries:[MixedDataEntry];
+}
+
+root_type MixedDataList;
